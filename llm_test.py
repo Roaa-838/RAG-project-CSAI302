@@ -4,10 +4,10 @@ from langchain_groq import ChatGroq
 
 load_dotenv()
 
-llm = ChatGroq(model_name="llama-3.1-8b-instant", temperature=0)
 
-def test_connection():
+def check_connection():
     
+    llm = ChatGroq(model_name="llama-3.1-8b-instant", temperature=0)
     try:
         # Simple test prompt
         response = llm.invoke("Explain what RAG is in one sentence.")
@@ -20,4 +20,4 @@ def test_connection():
         return False
 
 if __name__ == "__main__":
-    test_connection()
+    check_connection()

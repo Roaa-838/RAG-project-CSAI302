@@ -5,7 +5,7 @@ import numpy as np
 from nltk.tokenize import sent_tokenize
 import json
 
-nltk.download('punkt')
+# Install punkt_tab explicitly before preparing a new corpus.
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(BASE_DIR) 

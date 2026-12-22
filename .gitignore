@@ -14,3 +14,11 @@ env/
 # 3. Data (Optional: If  PDFs are huge, ignore them. 
 # For this project, it's okay to upload small PDFs so M1 shares them easily)
 # data/
+
+.env.*
+!.env.example
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+local-store/

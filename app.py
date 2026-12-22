@@ -54,8 +54,12 @@ if st.session_state.search_done:
         correct_answer = st.text_input("What is the correct answer?")
         if st.button("Submit Correction"):
             if correct_answer:
-                message = learn_new_information(correct_answer)
-                st.success(message)
-                st.session_state.thumbs_down = False
+                try:
+                    message = learn_new_information(correct_answer)
+                except (ValueError, OSError, RuntimeError) as error:
+                    st.error(str(error))
+                else:
+                    st.success(message)
+                    st.session_state.thumbs_down = False
             else:
                 st.error("Please enter a correct answer.")
